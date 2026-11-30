@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealFinder - Coupons & Deals</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f7f8fc;
+    color: #222;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e84b65;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #e84b65;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(120deg, #e84b65, #ff8c69);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 7px;
+    border-radius: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-box button {
+    background: #252525;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.categories h2,
+.deals h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.category {
+    padding: 13px 24px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category:hover,
+.category.active {
+    background: #e84b65;
+    color: white;
+    border-color: #e84b65;
+}
+
+/* Deals */
+.deals {
+    padding: 35px 7% 70px;
+}
+
+.deals h2 {
+    text-align: center;
+}
+
+.deal-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.deal-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.deal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.store-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.deal-card h3 {
+    margin-bottom: 10px;
+}
+
+.discount {
+    color: #e84b65;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.deal-card p {
+    color: #777;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.coupon {
+    background: #fff1f3;
+    border: 1px dashed #e84b65;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #e84b65;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.copy-btn:hover {
+    background: #c93650;
+}
+
+.no-results {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 30px;
+    color: #777;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    color: #ccc;
+}
+
+/* Responsive Design */
+@media(max-width: 900px) {
+    .deal-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .deal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box button {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">DealFinder.</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#deals">Latest Deals</a></li>
+        <li><a href="#footer">About</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Discover the Best Deals!</h1>
+    <p>Find amazing discounts, promo codes and offers.</p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search stores or coupons..."
+        >
+        <button onclick="searchDeals()">Search</button>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+    <h2>Explore Categories</h2>
+
+    <div class="category-list">
+        <button class="category active" onclick="filterDeals('All', this)">All</button>
+        <button class="category" onclick="filterDeals('Fashion', this)">Fashion</button>
+        <button class="category" onclick="filterDeals('Electronics', this)">Electronics</button>
+        <button class="category" onclick="filterDeals('Food', this)">Food</button>
+        <button class="category" onclick="filterDeals('Travel', this)">Travel</button>
+    </div>
+</section>
+
+<!-- Deals Section -->
+<section class="deals" id="deals">
+    <h2>Today's Best Deals</h2>
+
+    <div class="deal-container" id="dealContainer">
+        <p>Loading deals...</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+    <h2>DealFinder.</h2>
+    <br>
+    <p>Discover deals. Save more. Shop smarter.</p>
+    <br>
+    <p>© 2026 DealFinder. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Sample coupon data for demonstration
+const sampleDeals = [
+    {
+        store: "Amazon",
+        category: "Electronics",
+        icon: "🛒",
+        discount: "40% OFF",
+        description: "Save on selected electronic products.",
+        code: "AMAZON40"
+    },
+    {
+        store: "Nike",
+        category: "Fashion",
+        icon: "👟",
+        discount: "30% OFF",
+        description: "Get discounts on selected shoes.",
+        code: "NIKE30"
+    },
+    {
+        store: "Swiggy",
+        category: "Food",
+        icon: "🍔",
+        discount: "50% OFF",
+        description: "Enjoy savings on selected food orders.",
+        code: "FOOD50"
+    },
+    {
+        store: "MakeMyTrip",
+        category: "Travel",
+        icon: "✈️",
+        discount: "25% OFF",
+        description: "Save on selected travel bookings.",
+        code: "TRAVEL25"
+    },
+    {
+        store: "Myntra",
+        category: "Fashion",
+        icon: "👕",
+        discount: "60% OFF",
+        description: "Explore fashion deals and offers.",
+        code: "MYNTRA60"
+    },
+    {
+        store: "Samsung",
+        category: "Electronics",
+        icon: "📱",
+        discount: "20% OFF",
+        description: "Discover selected smartphone offers.",
+        code: "SAMSUNG20"
+    }
+];
+
+let deals = [];
+let selectedCategory = "All";
+
+// API configuration
+// Add your own backend endpoint here.
+// Never put a private API key in frontend JavaScript.
+
+const API_URL = "";
+
+// Load deals from API or use sample data
+async function loadDeals() {
+
+    try {
+
+        if (!API_URL) {
+            throw new Error("Demo mode");
+        }
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        deals = data;
+        displayDeals(deals);
+
+    } catch (error) {
+
+        console.log("Using sample deals:", error.message);
+
+        deals = sampleDeals;
+        displayDeals(deals);
+
+    }
+}
+
+// Display deals on website
+function displayDeals(data) {
+
+    const container = document.getElementById("dealContainer");
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+
+        container.innerHTML =
+        '<p class="no-results">No deals found!</p>';
+
+        return;
+    }
+
+    data.forEach(function(deal) {
+
+        const card = document.createElement("div");
+
+        card.className = "deal-card";
+
+        card.innerHTML = `
+            <div class="store-icon">${deal.icon}</div>
+            <h3>${deal.store}</h3>
+            <div class="discount">${deal.discount}</div>
+            <p>${deal.description}</p>
+            <div class="coupon">${deal.code}</div>
+            <button class="copy-btn">Copy Coupon Code</button>
+        `;
+
+        const copyButton = card.querySelector(".copy-btn");
+
+        copyButton.addEventListener("click", function() {
+            copyCoupon(deal.code, copyButton);
+        });
+
+        container.appendChild(card);
+
+    });
+
+}
+
+// Search deals
+function searchDeals() {
+
+    const searchValue = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const filtered = deals.filter(function(deal) {
+
+        return (
+            deal.store.toLowerCase().includes(searchValue) ||
+            deal.category.toLowerCase().includes(searchValue) ||
+            deal.discount.toLowerCase().includes(searchValue)
+        );
+
+    });
+
+    if (selectedCategory !== "All") {
+        displayDeals(filtered.filter(deal =>
+            deal.category === selectedCategory
+        ));
+    } else {
+        displayDeals(filtered);
+    }
+
+}
+
+// Search when user presses Enter
+document.getElementById("searchInput")
+.addEventListener("keyup", function(event) {
+
+    if (event.key === "Enter") {
+        searchDeals();
+    }
+
+});
+
+// Filter categories
+function filterDeals(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".category").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const filtered = category === "All"
+        ? deals
+        : deals.filter(deal => deal.category === category);
+
+    displayDeals(filtered);
+
+}
+
+// Copy coupon code
+async function copyCoupon(code, button) {
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+
+        button.innerText = "Copied!";
+
+        setTimeout(function() {
+            button.innerText = "Copy Coupon Code";
+        }, 2000);
+
+    } catch (error) {
+
+        alert("Please open this website using localhost or HTTPS to copy codes.");
+
+    }
+
+}
+
+// Start website
+loadDeals();
+
+</script>
+
+</body>
+</html>
